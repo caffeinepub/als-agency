@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Faces ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora[wght].woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens (Dark-first) ─────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* ALS Agency dark premium palette */
+    --background: 0.08 0.02 265;
+    --foreground: 0.97 0.005 265;
+    --card: 0.11 0.025 265;
+    --card-foreground: 0.97 0.005 265;
+    --popover: 0.12 0.025 265;
+    --popover-foreground: 0.97 0.005 265;
+
+    /* Electric blue primary */
+    --primary: 0.6 0.22 250;
+    --primary-foreground: 0.98 0 0;
+
+    /* Deep navy secondary */
+    --secondary: 0.13 0.03 265;
+    --secondary-foreground: 0.85 0.01 265;
+
+    --muted: 0.15 0.025 265;
+    --muted-foreground: 0.55 0.02 265;
+
+    --accent: 0.62 0.24 250;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.62 0.22 29;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0.04 265;
+    --input: 0.18 0.035 265;
+    --ring: 0.6 0.22 250;
+
+    --chart-1: 0.6 0.22 250;
+    --chart-2: 0.7 0.15 200;
+    --chart-3: 0.75 0.18 150;
+    --chart-4: 0.65 0.2 300;
+    --chart-5: 0.8 0.15 80;
+
+    --sidebar: 0.1 0.025 265;
+    --sidebar-foreground: 0.97 0.005 265;
+    --sidebar-primary: 0.6 0.22 250;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.15 0.03 265;
+    --sidebar-accent-foreground: 0.85 0.01 265;
+    --sidebar-border: 0.22 0.04 265;
+    --sidebar-ring: 0.6 0.22 250;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ─── Custom Utilities ───────────────────────────────────────── */
+@layer utilities {
+  .text-gradient-blue {
+    background: linear-gradient(
+      135deg,
+      oklch(0.72 0.24 250) 0%,
+      oklch(0.88 0.14 210) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-white {
+    background: linear-gradient(
+      135deg,
+      oklch(0.98 0 0) 0%,
+      oklch(0.75 0.05 265) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Fix 2: richer glass cards */
+  .bg-glass {
+    background: oklch(0.13 0.03 265 / 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid oklch(0.32 0.06 265 / 0.35);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.06),
+      0 4px 24px oklch(0.05 0.01 265 / 0.4);
+  }
+
+  .card-surface {
+    background: oklch(0.13 0.03 265 / 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid oklch(0.28 0.05 265 / 0.45);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.07),
+      0 2px 16px oklch(0.05 0.01 265 / 0.35);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-surface:hover {
+    border-color: oklch(0.5 0.15 250 / 0.35);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.1),
+      0 8px 40px oklch(0.6 0.22 250 / 0.18),
+      0 0 0 1px oklch(0.5 0.15 250 / 0.15);
+    transform: translateY(-3px);
+  }
+
+  .glow-blue {
+    box-shadow:
+      0 0 20px oklch(0.6 0.22 250 / 0.3),
+      0 0 60px oklch(0.6 0.22 250 / 0.1);
+  }
+
+  .glow-blue-hover:hover {
+    box-shadow:
+      0 0 30px oklch(0.6 0.22 250 / 0.55),
+      0 0 80px oklch(0.6 0.22 250 / 0.25);
+  }
+
+  .section-padding {
+    @apply py-28 px-4 md:px-8 lg:px-16;
+  }
+
+  /* Fix 3: CTA shimmer */
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      oklch(1 0 0 / 0.15) 50%,
+      transparent 80%
+    );
+    animation: shimmer-sweep 3.5s ease-in-out infinite;
+    animation-delay: 1.2s;
+  }
+
+  @keyframes shimmer-sweep {
+    0% { left: -100%; }
+    40%, 100% { left: 150%; }
+  }
+
+  /* Fix 1: ruled section eyebrow */
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: "Sora", sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: oklch(0.68 0.18 250);
+    margin-bottom: 1.25rem;
+  }
+
+  .section-eyebrow::before,
+  .section-eyebrow::after {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.6 0.2 250 / 0.7)
+    );
+  }
+
+  .section-eyebrow::before {
+    background: linear-gradient(
+      270deg,
+      transparent,
+      oklch(0.6 0.2 250 / 0.7)
+    );
+  }
+
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+}
